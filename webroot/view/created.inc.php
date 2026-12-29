@@ -15,10 +15,11 @@
  *
  * 2019 - 2025 https://://www.bananas-playground.net/projekt/selfpaste
  */
-$contentType = 'Content-type:application/json;charset=utf-8';
+$contentType = 'Content-type: application/json; charset=utf-8';
 $httpResponseCode = 400;
 $_message = 'Something went wrong.';
 
+// existense is alredy checked
 $_file = $_FILES['pasty'];
 
 $_fileObj = new Mancubus();

@@ -62,10 +62,7 @@ if(!empty($_POST['dl']) && !empty($_FILES['pasty']) && isset(SELFPASTE_UPLOAD_SE
 }
 
 # default values
-$contentType = 'Content-type: text/html; charset=UTF-8';
 $contentView = 'welcome';
-$httpResponseCode = 200;
-
 if(!empty($_short)) {
     $contentView = 'view';
 }

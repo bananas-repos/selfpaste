@@ -13,7 +13,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see http://www.gnu.org/licenses/gpl-3.0.
  *
- * 2019 - 2025 https://://www.bananas-playground.net/projekt/selfpaste
+ * 2019 - 2026 https://://www.bananas-playground.net/projekt/selfpaste
  */
 
 $_t = Summoner::b64sl_unpack_id($_short);
@@ -26,6 +26,11 @@ if(is_readable($_requestFile)) {
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
     $mime = finfo_file($finfo, $_requestFile);
     finfo_close($finfo);
+
+    // display text only
+    if(str_starts_with($mime, 'text/')) {
+        $mime = 'text/plain; charset=UTF-8';
+    }
 
     http_response_code(200);
     header('Content-type: '.$mime);

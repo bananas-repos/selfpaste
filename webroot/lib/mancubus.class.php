@@ -13,7 +13,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see http://www.gnu.org/licenses/gpl-3.0.
  *
- * 2019 - 2023 https://://www.bananas-playground.net/projekt/selfpaste
+ * 2019 - 2026 https://://www.bananas-playground.net/projekt/selfpaste
  */
 
 /**
@@ -33,8 +33,22 @@ class Mancubus {
      */
     private string $_short;
 
+    /**
+     * The filename of the paste on disk
+     * @var string
+     */
     private string $_saveFilename;
+
+    /**
+     * The complete path to the save filen
+     * @var string
+     */
     private string $_storagePath;
+
+    /**
+     * The short URL to the paste
+     * @var string
+     */
     private string $_shortURL;
 
     /**
@@ -67,49 +81,34 @@ class Mancubus {
     }
 
     /**
-     * Either set short to given string
-     * or create from _saveFilename. In this case _saveFilename is a number
+     * Create from _saveFilename.
      *
-     * @param string $short
+
      * @return void
      */
-    public function setShort(string $short=''): void {
-        if($short != '') {
-            $this->_short = $short;
-        }
-        elseif(!empty($this->_saveFilename)) {
+    public function setShort(): void {
+        if(!empty($this->_saveFilename)) {
             $this->_short = Summoner::b64sl_pack_id($this->_saveFilename);
         }
     }
 
     /**
-     * Either set _saveFilename to given string
-     * or create from a random number. In this case _short needs this as a base
+     * Create from a random number.
      *
-     * @param string $string
      * @return void
      */
-    public function setSaveFilename(string $string=''): void {
-        if($string != '') {
-            $this->_saveFilename = $string;
-        }
-        else {
-            $r = rand(1000, 9999);
-            $this->_saveFilename = (string)$r;
-        }
+    public function setSaveFilename(): void {
+        $r = rand(1000, 9999);
+        $this->_saveFilename = (string)$r;
     }
 
     /**
-     * Set _shortURL to given string
-     * or create based on SELFPASTE_URL and _short
+     * Create based on SELFPASTE_URL and _short
      *
-     * @param string $string
+     * @return void
      */
-    public function setShortURL(string $string=''): void {
-        if($string != '') {
-            $this->_shortURL = $string;
-        }
-        elseif(!empty($this->_short)) {
+    public function setShortURL(): void {
+        if(!empty($this->_short)) {
             $this->_shortURL = SELFPASTE_URL.'/'.$this->_short;
         }
     }
