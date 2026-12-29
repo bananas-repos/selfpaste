@@ -13,7 +13,7 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see http://www.gnu.org/licenses/gpl-3.0.
  *
- * 2019 - 2025 https://://www.bananas-playground.net/projekt/selfpaste
+ * 2019 - 2026 https://://www.bananas-playground.net/projekt/selfpaste
  */
 
 # Encoding and error reporting setting
@@ -51,15 +51,13 @@ require_once 'lib/summoner.class.php';
 require_once 'lib/mancubus.class.php';
 
 $_short = false;
-if(isset($_GET['s']) && !empty($_GET['s'])) {
+if(!empty($_GET['s'])) {
     $_short = trim($_GET['s']);
     $_short = Summoner::validate($_short,'nospace') ? $_short : false;
 }
 
 $_create = false;
-if(isset($_POST['dl']) && !empty($_POST['dl'])
-    && isset($_FILES['pasty']) && !empty($_FILES['pasty'])
-    && isset(SELFPASTE_UPLOAD_SECRET[$_POST['dl']])) {
+if(!empty($_POST['dl']) && !empty($_FILES['pasty']) && isset(SELFPASTE_UPLOAD_SECRET[$_POST['dl']])) {
     $_create = true;
 }
 

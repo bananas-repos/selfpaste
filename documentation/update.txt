@@ -5,6 +5,10 @@ Update process is as follows:
 - update your config.php
 - make sure of any special update steps listed below.
 
+## 1.x Sodium
+Changed SELFPASTE_ALLOWED_FILETYPES in config.php to an array. Please your
+config.php with the new syntax. Compare it with config.default.php
+
 ## 1.6 Neon
 Moved and added settings to config file. See config.default.php
 Make sure to add (with default values):

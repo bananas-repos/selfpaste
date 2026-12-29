@@ -202,7 +202,7 @@ class Mancubus {
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             $mime = finfo_file($finfo, $workWith);
             finfo_close($finfo);
-            if(str_contains(SELFPASTE_ALLOWED_FILETYPES, $mime)) {
+            if(in_array($mime, SELFPASTE_ALLOWED_FILETYPES)) {
                 $status = true;
                 $message = "Filetype allowed";
             }
