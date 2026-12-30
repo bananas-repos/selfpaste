@@ -6,7 +6,7 @@ Update process is as follows:
 - make sure of any special update steps listed below.
 
 ## 1.x Sodium
-Changed SELFPASTE_ALLOWED_FILETYPES in config.php to an array. Please your
+Changed SELFPASTE_ALLOWED_FILETYPES in config.php to an array. Please update your
 config.php with the new syntax. Compare it with config.default.php
 
 ## 1.6 Neon
@@ -20,7 +20,6 @@ const ERROR_LOG_FILE = PATH_SYSTEMOUT.'/selfpaste-error.log';
 const CREATE_LOG = PATH_SYSTEMOUT.'/selfpaste-create.log';
 
 Logfilenames changed. Existing create.log and error.log can be removed.
-
 
 ## 1.5 Fluorine
 New syntax in config file. Switched from define() to const syntax.
