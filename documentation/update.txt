@@ -5,7 +5,7 @@ Update process is as follows:
 - update your config.php
 - make sure of any special update steps listed below.
 
-## 1.x Sodium
+## 1.7 Sodium
 Changed SELFPASTE_ALLOWED_FILETYPES in config.php to an array. Please update your
 config.php with the new syntax. Compare it with config.default.php
 

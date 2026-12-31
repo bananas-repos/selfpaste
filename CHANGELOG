@@ -1,4 +1,4 @@
-YYYYMMDD version 1.x Sodium
+20261231 version 1.7 Sodium
 * Config change. SELFPASTE_ALLOWED_FILETYPES is an array now.
   Please update your config.php. See update.txt for more details.
 
