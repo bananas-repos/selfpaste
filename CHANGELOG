@@ -2,7 +2,6 @@
 * Config change. SELFPASTE_ALLOWED_FILETYPES is an array now.
   Please update your config.php. See update.txt for more details.
 
-
 20250619 version 1.6 Neon
 * Required PHP 8.3 now.
 * Moved and added settings to config file. See update.txt
